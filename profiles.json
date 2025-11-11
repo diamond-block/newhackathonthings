@@ -1,0 +1,20 @@
+{
+  "profiles": [
+    {
+      "name": "Kasane Teto",
+      "preferences": [
+        "vocaloid",
+        "music"
+      ]
+    },
+    {
+      "name": "Kasane Tetoes",
+      "preferences": [
+        "math",
+        "chem",
+        "physics",
+        "bio"
+      ]
+    }
+  ]
+}

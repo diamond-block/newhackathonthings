@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ionic Bond - Meet new friends!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <ul class="topbar">
+            <li><a href="index.html">🏠︎</a></li>
+            <li><a href="info.html">Information</a></li>
+            <li><a href="dating.html">Find a friend</a></li>
+            <li><a href="profileList.html">Profile list</a></li>
+        </ul>
+    </header>
+
+    <br>
+    <form id="profileForm">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" value="Kasane Teto"><br>
+
+        <h3>Favourite Subjects:</h3>
+        <ul>
+            <li><input type="checkbox" id="likes_math" name="preferences[]" value="math"><label for="likes_math">Math</label></li>
+            <li><input type="checkbox" id="likes_chem" name="preferences[]" value="chem"><label for="likes_chem">Chemistry</label></li>
+            <li><input type="checkbox" id="likes_physics" name="preferences[]" value="physics"><label for="likes_physics">Physics</label></li>
+            <li><input type="checkbox" id="likes_bio" name="preferences[]" value="bio"><label for="likes_bio">Biology</label></li>
+            <li><input type="checkbox" id="likes_lit" name="preferences[]" value="lit"><label for="likes_lit">Literature</label></li>
+            <li><input type="checkbox" id="likes_music" name="preferences[]" value="music"><label for="likes_music">Music</label></li>
+            <li><input type="checkbox" id="likes_vocaloid" name="preferences[]" value="vocaloid"><label for="likes_vocaloid">Vocaloid</label></li>
+            <li><input type="checkbox" id="likes_art" name="preferences[]" value="art"><label for="likes_art">Art</label></li>
+            <li><input type="checkbox" id="likes_history" name="preferences[]" value="history"><label for="likes_history">History</label></li>
+            <li><input type="checkbox" id="likes_lang" name="preferences[]" value="languages"><label for="likes_lang">Languages</label></li>
+            <li><input type="checkbox" id="likes_sport" name="preferences[]" value="sport"><label for="likes_sport">Sport</label></li>
+            <li><input type="checkbox" id="likes_code" name="preferences[]" value="coding"><label for="likes_code">Coding</label></li>
+        </ul>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- ✅ JavaScript fix -->
+    <script>
+    document.getElementById("profileForm").addEventListener("submit", async function(e) {
+        e.preventDefault(); // stop normal form submit
+
+        const name = document.getElementById("name").value;
+        const checkboxes = document.querySelectorAll('input[name="preferences[]"]:checked');
+        const preferences = Array.from(checkboxes).map(cb => cb.value);
+
+        const profile = { name, preferences };
+
+        try {
+            const response = await fetch("/profiles", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(profile)
+            });
+
+            const result = await response.json();
+            alert(result.message || "Profile saved!");
+        } catch (err) {
+            alert("❌ Failed to submit profile: " + err.message);
+        }
+    });
+    </script>
+</body>
+</html>
